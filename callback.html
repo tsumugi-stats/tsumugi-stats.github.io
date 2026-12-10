@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tsumugi Stats — Login Result</title>
+<style>body{font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7;color:#222}h1{font-size:24px}code{display:block;background:#f4f1ea;padding:16px;border-radius:8px;word-break:break-all;font-size:15px}</style>
+</head>
+<body>
+<h1>Tsumugi Stats — Login Result</h1>
+<p id="msg">Reading the authorization result...</p>
+<code id="code">(no code)</code>
+<script>
+var p = new URLSearchParams(location.search);
+var code = p.get('code');
+var err = p.get('error_description') || p.get('error');
+if (code) {
+  document.getElementById('msg').textContent = 'TikTok login succeeded. Your authorization code is:';
+  document.getElementById('code').textContent = code;
+} else if (err) {
+  document.getElementById('msg').textContent = 'Login was not completed:';
+  document.getElementById('code').textContent = err;
+}
+</script>
+</body>
+</html>
